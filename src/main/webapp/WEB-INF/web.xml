@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                             http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+         version="3.0"> <!-- Tomcat 7.0 对应 Servlet 3.0，版本号为3.0 -->
+
+    <!-- 1. 欢迎页面配置 -->
+    <welcome-file-list>
+        <welcome-file>login.jsp</welcome-file> <!-- 项目首页设为登录页 -->
+    </welcome-file-list>
+
+    <!-- 2. Servlet 配置（以登录Servlet为例） -->
+    <!-- LoginServlet已通过@WebServlet("/login")注解配置，无需在web.xml中重复配置 -->
+
+
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>bkj.bean.filter.EncodingFilter</filter-class> <!-- 替换为实际类路径 -->
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern> <!-- 对所有请求生效 -->
+    </filter-mapping>
+
+    <!-- 4. 错误页面配置 -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error/404.jsp</location> <!-- 404错误跳转页面 -->
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error/403.jsp</location> <!-- 403禁止访问错误跳转页面 -->
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/error/500.jsp</location> <!-- 全局异常跳转页面 -->
+    </error-page>
+
+    <!-- 5. 上下文参数（可选，用于配置全局变量） -->
+    <context-param>
+        <param-name>dbConfig</param-name>
+        <param-value>classpath:db.properties</param-value> <!-- 数据库配置文件路径 -->
+    </context-param>
+
+</web-app>

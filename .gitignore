@@ -1,0 +1,23 @@
+# IDE相关
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# 编译输出
+/target/
+/build/
+/out/
+
+# 配置文件（包含敏感信息）
+src/main/resources/db.properties
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+*.log
+
+# 数据库脚本（可选择）
+# db_schema.sql
